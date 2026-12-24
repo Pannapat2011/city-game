@@ -783,6 +783,7 @@ const miscGeo = f => { const b = new B(3); f(b); return b.geo(); };
 /* ===== 3. โลก: ฉาก แสง พื้นดิน ถนน และการวาดของทุกชิ้น ===== */
 const canvas = document.getElementById('view');
 const renderer = new THREE.WebGLRenderer({ canvas, antialias: false, depth: false, powerPreference: 'high-performance' });
+{ const e = new URLSearchParams(location.search).has('lastv') ? null : renderer.getContext().getExtension('WEBGL_provoking_vertex'); e?.provokingVertexWEBGL(e.FIRST_VERTEX_CONVENTION_WEBGL); } // การ์ดจอบน Windows ไม่ต้องแปลงรูปสามเหลี่ยมใหม่ทุกครั้ง วัดบน Vega 3 เร็วขึ้นราวหนึ่งในสาม
 renderer.toneMapping = THREE.CustomToneMapping; renderer.toneMappingExposure = 1;
 renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap; renderer.shadowMap.autoUpdate = false;
 const scene = new THREE.Scene();
@@ -1667,7 +1668,7 @@ function setRes(k) { if (Q.post) postK = k; else loDpr = k; TU.skip = 8; TU.a = 
 function tune(raw) {
   TU.wait -= raw; TU.lock -= raw; if (TU.skip > 0) { TU.skip--; return; } TU.a.push(raw); if (TU.a.length < 36) return; const s = TU.a.sort((x, y) => x - y).slice(3, 31), av = s.reduce((x, y) => x + y, 0) / s.length; TU.a = [];
   const post = Q.post, mx = post ? 1 : Math.min(loOut(), PHONE ? 2 : 1.5), mn = post ? .8 : Math.min(loMin, mx * .6), cur = post ? postK : Math.min(loDpr, mx);
-  if (av > (post ? .034 : .029)) {
+  if (av > (post ? .034 : .0235) || (TU.up && av > .0205)) {
     TU.good = 0; if (TU.up) { TU.up = 0; TU.hold = Math.min(120, TU.hold * 2); TU.wait = TU.hold; setRes(Math.max(mn, cur / 1.12)); return; }
     if (TU.lock > 0 || ++TU.bad < 2) return;
     if (post) { TU.bad = 0; if (cur > mn + .01 && av < .06) setRes(mn); else { postK = 1; setQual(QUAL === 'hi' ? 'mid' : 'lo'); TU.skip = 20; if (QUAL === 'lo') toast('ปรับภาพเป็นแบบลื่นให้แล้ว เปลี่ยนได้ในเมนู'); } return; }
