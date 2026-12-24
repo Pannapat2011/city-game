@@ -1,1 +1,1 @@
-{"name":"city-game","private":true,"type":"module","dependencies":{"@vercel/blob":"^3.0.1"}}
+{"name": "city-game", "private": true, "type": "module", "dependencies": {"@vercel/blob": "^3.0.1", "ws": "^8.18.0"}}

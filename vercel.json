@@ -1,1 +1,1 @@
-{"regions":["sin1"]}
+{"regions": ["sin1"], "functions": {"api/ws.js": {"maxDuration": 300}}}
