@@ -1170,7 +1170,7 @@ function draw() {
   const sg = [camera.position.x.toFixed(1), camera.position.y.toFixed(1), camera.position.z.toFixed(1), cam.yaw.toFixed(3), camera.aspect.toFixed(2)].join(); if (worldDirty || sg !== camSig) { cullPass(); camSig = sg; worldDirty = false; } partsPass(anim); turf.update(); drawTraffic(); drawBadges(); if (frame % Q.shadow === 0) renderer.shadowMap.needsUpdate = true; Post.render(); frame++;
 }
 function loop(t) {
-  if (stopLoop) return; requestAnimationFrame(loop); const raw = (t - last) / 1000; last = t; const dt = Math.min(.1, raw || .016); keyCam(dt); updateCam(dt); advance(dt); draw(); if (thumbQ.length) { const d = thumbQ.shift(); shootThumb(d, thumbs[d.id]); thumbs[d.id]._w = 0; }
+  if (stopLoop) return; requestAnimationFrame(loop); const raw = Math.max(0, (t - last) / 1000); last = t; const dt = clamp(raw, .001, .1); keyCam(dt); updateCam(dt); advance(dt); draw(); if (thumbQ.length) { const d = thumbQ.shift(); shootThumb(d, thumbs[d.id]); thumbs[d.id]._w = 0; }
   uiT += dt; saveT += dt; if (uiT > .4) { uiT = 0; hud(); if (panel && panel !== 'money') renderPanel(); else if (panel === 'money' && !(document.activeElement?.type === 'range')) renderPanel(); markCards(); if (tool?.def) { tool.err = canPlace(tool.def, tool.i, tool.j, tool.r); bar(); } } if (saveT > 15) { saveT = 0; save(); }
   if (raw < .25 && frame > 120) { slow = raw > .036 ? slow + 1 : Math.max(0, slow - 1); if (slow > 150) { slow = 0; if (QUAL === 'hi') setQual('mid'); else if (QUAL === 'mid') { setQual('lo'); toast('ปรับภาพเป็นแบบลื่นให้แล้ว เปลี่ยนได้ในเมนู'); } } }
 }
