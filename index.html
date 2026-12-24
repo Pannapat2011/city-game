@@ -103,10 +103,60 @@ body.mini #cards{display:none}body.mini #bar,body.mini #cams{bottom:calc(76px + 
 @media(max-width:560px){#bar{flex-wrap:wrap;justify-content:center}#bar .btn{padding:0 12px}#cams{display:none}}
 #boot{position:fixed;inset:0;display:grid;place-content:center;justify-items:center;gap:14px;background:#dfe9ee;color:#16231f;text-align:center;padding:24px}#boot h1{margin:0;font-size:40px;line-height:1.05}#boot .bar{width:240px;height:8px;border-radius:9px;background:#b9cad3;overflow:hidden}#boot .bar i{display:block;height:100%;width:4%;background:#d9480f}
 </style>
+<style>
+/* มือถือ แนวตั้ง */
+input[type=text],input[type=password]{-webkit-user-select:text;user-select:text;touch-action:manipulation}
+@media(max-width:560px){
+#top{gap:6px;top:calc(6px + var(--st));left:calc(6px + var(--sl));right:calc(6px + var(--sr))}
+#stats{display:grid;grid-template-columns:1.25fr 1fr 1fr;width:100%;padding:3px 0}
+#stats .c,#money{padding:4px 6px 4px 10px!important;gap:6px;border:0}#stats .c svg.i{width:18px;height:18px}
+#stats b,#money b{font-size:16px}#stats small{font-size:12px;overflow:hidden;text-overflow:ellipsis}
+#right{width:100%;flex-wrap:nowrap;gap:6px}#time{flex:1;padding:2px}#time .clk{padding:0 4px 0 9px}#time .clk b{font-size:16px}#time .clk small{font-size:12px}#time button{flex:1;width:auto}
+#acts{padding:2px}#acts button{min-width:44px;padding:0 10px}#acts .n{position:absolute;top:0;right:0}
+#toasts{top:calc(126px + var(--st))}
+#dock{left:calc(6px + var(--sl));right:calc(6px + var(--sr));bottom:calc(6px + var(--sb));padding:4px 4px 5px}
+#cards{padding-top:5px}.card{display:flex;flex-basis:108px;height:116px;padding:0 6px 5px}.card canvas{width:86px;height:63px}.card .ico{height:63px}.card .ico svg{width:34px;height:34px}.card b,.card span{font-size:13px}
+#bar{left:calc(6px + var(--sl));right:calc(6px + var(--sr));transform:none;max-width:none;bottom:calc(182px + var(--sb));padding:8px;flex-wrap:wrap}
+#bar .t{flex:1 0 100%;margin:0;padding:0 6px}#bar .btn{flex:1 1 auto;padding:0 10px}#bar .btn[data-a=x]{flex:0 0 auto}
+#side{left:calc(6px + var(--sl));right:calc(6px + var(--sr));width:auto;top:auto;bottom:calc(6px + var(--sb));max-height:min(64dvh,calc(100dvh - 140px - var(--st)));z-index:3}
+}
+@media(max-width:375px){#stats{grid-template-columns:1.15fr 1fr 1.05fr}#stats .c,#money{padding:4px 2px 4px 8px!important;gap:5px}#stats .c svg.i{width:16px;height:16px}#stats b,#money b{font-size:15px}}
+@media(max-width:345px){#time button[data-sp="2"]{display:none}}
+/* มือถือ แนวนอน */
+@media(max-height:480px) and (min-width:561px){
+#top{flex-wrap:nowrap;gap:6px;top:calc(6px + var(--st))}#stats{flex:1 1 0;touch-action:pan-x}
+#stats .c,#money{padding:4px 8px!important}#stats .c svg.i{display:none}#stats b,#money b{font-size:15px}#stats small{font-size:12px}
+#time,#acts{padding:2px}#time .clk{padding:0 4px 0 9px}#time .clk b{font-size:15px}#time .clk small{font-size:12px}#time button{width:36px}#acts button{min-width:44px;padding:0 10px}
+#cams{display:none}#toasts{top:calc(60px + var(--st))}
+#dock{bottom:calc(6px + var(--sb));padding:3px 4px 4px}#cards{padding-top:3px}.card{height:62px;flex-basis:166px;padding:2px 6px}.card canvas,.card .ico{width:66px;height:48px}.card .ico svg{width:30px;height:30px}.card b,.card span{font-size:13px}
+#bar{bottom:calc(126px + var(--sb));padding:6px 6px 6px 14px}
+#side{top:calc(6px + var(--st));right:calc(6px + var(--sr));bottom:calc(6px + var(--sb));max-height:none;z-index:3}
+}
+/* ตอนกำลังวาง ซ่อนรายการโมเดลให้เห็นเมือง */
+@media(max-width:560px),(max-height:480px){body.mini #bar,body.tool #bar{bottom:calc(64px + var(--sb))}body.tool #cards{display:none}}
+</style>
 <div id="bar" class="pan"></div>
 <div id="cams" class="pan"><button data-c="in" aria-label="ซูมเข้า"><svg class="i"><use href="#i-plus"/></svg></button><button data-c="out" aria-label="ซูมออก"><svg class="i"><use href="#i-minus"/></svg></button><button data-c="l" aria-label="หมุนกล้องซ้าย"><svg class="i"><use href="#i-rotl"/></svg></button><button data-c="r" aria-label="หมุนกล้องขวา"><svg class="i"><use href="#i-rotr"/></svg></button><button data-c="t" aria-label="มองจากด้านบน"><svg class="i"><use href="#i-top"/></svg></button></div>
 <nav id="dock" class="pan"><div id="tabs" role="tablist"></div><div id="cards"></div></nav>
 <div id="toasts" role="status"></div>
+<style>
+#gate{position:fixed;inset:0;display:none;justify-items:center;align-content:start;padding:calc(max(20px,14dvh) + var(--st)) 16px 16px;background:rgba(10,20,17,.45);overflow-y:auto;touch-action:pan-y;z-index:5}
+#gate.on{display:grid}
+#gate form{width:min(400px,100%);padding:22px;display:grid;gap:12px}
+#gate h1{margin:0;font-size:26px;line-height:1.2}#gate p{margin:0;color:var(--dim);font-size:15px}#gate label{font-weight:600}
+#gate input{font:inherit;font-size:18px;width:100%;height:50px;padding:0 14px;border-radius:10px;border:2px solid var(--line);background:var(--pan);color:var(--ink)}
+#gate .err{color:var(--bad);font-weight:600}#gate .err:empty{display:none}#gate .btn{min-height:50px;font-size:17px}
+@media(max-height:480px){#gate{padding-top:12px}#gate form{padding:14px 18px;gap:8px}#gate h1{font-size:20px}}
+</style>
+<div id="gate"><form class="pan" autocomplete="off">
+<h1 id="gT">ก่อนเข้าเมือง</h1>
+<label for="gN">ชื่อเล่น</label>
+<input id="gN" type="text" maxlength="20" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go" aria-describedby="gE gP">
+<p id="gE" class="err" role="alert"></p>
+<button class="btn go" id="gB">เข้าเล่น</button>
+<p id="gP">ใช้ชื่อเล่นพอ ไม่ต้องใส่ชื่อจริง เจ้าของเกมจะเห็นชื่อนี้ เวลาที่เล่น จำนวนคน เงิน และจำนวนชิ้นในเมืองของคุณ</p>
+</form></div>
+
 <div id="boot"><h1>เมืองของฉัน</h1><p id="bootT" style="margin:0">กำลังสร้างเมือง</p><div class="bar"><i id="bootB"></i></div></div>
 
 <script>addEventListener('error',e=>{const t=document.getElementById('bootT');if(t&&document.getElementById('boot').style.display!=='none')t.textContent='เปิดเกมไม่สำเร็จ ลองโหลดหน้าใหม่ ('+(e.message||'โหลดไฟล์ 3D ไม่ได้')+')'},true)</script>
@@ -834,7 +884,8 @@ function updateSun() {
   const R = clamp(cam.dist * .92, 42, 520); const s = sun.shadow.camera; const tx = 2 * R / Q.sh; const cx = Math.round(cam.x / tx) * tx, cz = Math.round(cam.z / tx) * tx; const v = skyU.uSun.value; sun.position.set(cx + v.x * 900, v.y * 900, cz + v.z * 900); sun.target.position.set(cx, 0, cz); sun.target.updateMatrixWorld(); if (s.right !== R) { s.left = s.bottom = -R; s.right = s.top = R; s.near = 300; s.far = 1700; s.updateProjectionMatrix(); }
   sun.shadow.normalBias = clamp(R / 420, .12, .9);
 }
-function resize() { const w = innerWidth, h = innerHeight; renderer.toneMappingExposure = Q.post ? 1.5 : 1.02; renderer.setPixelRatio(Math.min(devicePixelRatio || 1, Q.dpr)); renderer.setSize(w, h, false); camera.aspect = w / h; camera.fov = w < h ? 46 : 38; camera.updateProjectionMatrix(); worldDirty = true; }
+const PHONE = matchMedia('(pointer:coarse)').matches && Math.min(screen.width, screen.height) < 520; let phoneDpr = 1.5; // จอมือถือเล็กแต่ละเอียด โหมดลื่นจึงใช้ 1.5 ก่อน
+function resize() { const w = innerWidth, h = innerHeight; renderer.toneMappingExposure = Q.post ? 1.5 : 1.02; renderer.setPixelRatio(Math.min(devicePixelRatio || 1, PHONE && !Q.post ? phoneDpr : Q.dpr)); renderer.setSize(w, h, false); camera.aspect = w / h; camera.fov = w < h ? 46 : 38; camera.updateProjectionMatrix(); worldDirty = true; }
 
 /* ภาพตัวอย่างบนการ์ด ถ่ายจากโมเดลจริง */
 const TW = 208, TH = 156, thumbRT = new THREE.WebGLRenderTarget(TW, TH, { samples: 4, colorSpace: THREE.SRGBColorSpace }), thumbScene = new THREE.Scene(), thumbCam = new THREE.PerspectiveCamera(26, TW / TH, .5, 2000); { const l = new THREE.DirectionalLight('#fff2dc', 1.65); l.position.set(-.55, 1.15, .9); thumbScene.add(l, new THREE.HemisphereLight('#cfe2f6', '#7d765a', .75)); }
@@ -1035,9 +1086,10 @@ const STN = { road: 'ไม่ติดถนนที่ต่อถึงท�
 function toast(t, k = '', act) { const e = document.createElement('div'); e.className = 'toast ' + k; const s = document.createElement('span'); s.textContent = t; e.append(s); if (act) { const b = document.createElement('button'); b.textContent = act[0]; b.onclick = () => { act[1](); e.remove(); }; e.append(b); } const box = $('toasts'); for (const o of [...box.children]) if (o.firstChild.textContent === t) o.remove(); box.append(e); while (box.children.length > 3) box.firstChild.remove(); setTimeout(() => e.remove(), act ? 7500 : 4200); }
 
 /* แถบเลือกโมเดล */
+const SMALL = matchMedia('(max-width:560px),(max-height:480px)');
 let tab = 'home', tool = null, sel = null; const thumbs = {}, thumbQ = [];
 $('tabs').innerHTML = CATS.map(([k, n]) => `<button role="tab" data-t="${k}">${ic(k)}${n}</button>`).join('');
-$('tabs').onclick = e => { const b = e.target.closest('button'); if (!b) return; const k = b.dataset.t; if (k === tab) document.body.classList.toggle('mini'); else { document.body.classList.remove('mini'); showTab(k); } };
+$('tabs').onclick = e => { const b = e.target.closest('button'); if (!b) return; const k = b.dataset.t; if (tool && SMALL.matches) { setTool(null); document.body.classList.remove('mini'); if (k !== tab) showTab(k); return; } if (k === tab) document.body.classList.toggle('mini'); else { document.body.classList.remove('mini'); showTab(k); } };
 const TOOLS = [['r1', 'ถนน', 'road', '฿200 ต่อช่อง'], ['r2', 'ทางเดินเท้า', 'path', '฿60 ต่อช่อง'], ['bull', 'รื้อถอน', 'bull', 'คืนเงินครึ่งราคา']];
 function showTab(k) {
   tab = k; for (const b of $('tabs').children) { const on = b.dataset.t === k; b.setAttribute('aria-selected', on); if (on) b.scrollIntoView({ block: 'nearest', inline: 'nearest' }); }
@@ -1061,7 +1113,7 @@ function setTool(t) {
   if (tool?.moving && !(t && t.moving) && !tool.placed) { const m = tool.moving; addItem(m.d, m.i, m.j, m.r, m.b, { pop: m.pop }); }
   tool = t; ghost.clear(); pad.visible = arrow.visible = ring.visible = false; lineMesh.count = 0; if (t) select(null);
   if (t?.def) { const m = modelOf(t.def); if (m.geo) ghost.add(new THREE.Mesh(m.geo, GHOST)); if (m.leaf) ghost.add(new THREE.Mesh(m.leaf, LG)); for (const p of m.parts) { const im = new THREE.InstancedMesh(p.geo, GHOST, p.n); im.frustumCulled = false; for (let i = 0; i < p.n; i++) { p.fn(_j4, 3, i, .2); im.setMatrixAt(i, _j4); } ghost.add(im); } const c = groundAt(innerWidth / 2, innerHeight * .42); if (c) aim(c[0], c[1]); }
-  bar(); markCards();
+  document.body.classList.toggle('tool', !!tool); bar(); markCards();
 }
 function aim(x, z) { const d = tool.def, w = dimW(d, tool.r), h = dimD(d, tool.r); tool.i = clamp(Math.round((x + HALF) / T - w / 2), 0, N - w); tool.j = clamp(Math.round((z + HALF) / T - h / 2), 0, N - h); syncGhost(); }
 function syncGhost() { if (!tool?.def) return; const d = tool.def, w = dimW(d, tool.r), h = dimD(d, tool.r), x = (tool.i + w / 2) * T - HALF, z = (tool.j + h / 2) * T - HALF; ghost.position.set(x, .1, z); ghost.rotation.y = tool.r * PI / 2; tool.err = canPlace(d, tool.i, tool.j, tool.r); pad.visible = true; pad.position.set(x, .3, z); pad.scale.set(w * T + 3, 1, h * T + 3); pad.position.y = .16; GHOST.emissive.set(tool.err ? '#e01800' : '#000'); GHOST.emissiveIntensity = .55; padM.color.set(tool.err ? '#ff4a35' : '#2fd08a'); arrow.visible = true; arrow.position.set(x + Math.sin(ghost.rotation.y) * (d.d * T / 2 + 1), .4, z + Math.cos(ghost.rotation.y) * (d.d * T / 2 + 1)); arrow.rotation.y = ghost.rotation.y; const f = d.fx; ring.visible = !!f && f[1] > 3; if (f) { ring.position.set(x, .5, z); ring.scale.setScalar(f[1] * T); } bar(); }
@@ -1082,6 +1134,7 @@ function commit() {
 }
 
 /* เลือกดูข้อมูลอาคาร */
+let menuExtra = () => '', onAct = () => { }, hold = false; // ส่วนที่เว็บเติมเอง
 let panel = null; const side = $('side');
 function openPanel(k) { panel = panel === k ? null : k; sel = null; renderPanel(); }
 function select(it) { sel = it; if (it) panel = 'info'; else if (panel === 'info') panel = null; renderPanel(); }
@@ -1094,7 +1147,7 @@ function renderPanel() {
     h += `<div class="segs"><button data-a="move">ย้าย</button><button data-a="kill" class="no">รื้อ<small>คืน ${baht(it.b < 1 ? d.cost : d.cost * .5)}</small></button></div>`; if (d.depot) h += `<button class="btn go w100" data-a="toOrder">${ic('truck')}สั่งของเข้าโกดัง</button>`; }
   if (panel === 'order') { const { n, c, tr } = orderSum(ordQ), tot = c + tr * SHIP[ordShip][1], cp = stockCap(); h = `<h2>สั่งวัสดุก่อสร้าง</h2>${X}<p>รถบรรทุกจะขับจากทางหลวงมาส่งที่โกดัง คันละไม่เกิน ${TRUCKCAP} หน่วย</p>`; for (const k of MK) h += `<div class="mrow"><div><b>${MATS[k][0]}</b><small class="num">หน่วยละ ฿${MATS[k][1]}</small><small class="num">ในโกดัง ${fmt(G.stock[k])} จาก ${fmt(cp)}</small></div><div class="stp num"><button data-m="${k}" data-v="-50" aria-label="ลด${MATS[k][0]}">−</button><output>${ordQ[k]}</output><button data-m="${k}" data-v="50" aria-label="เพิ่ม${MATS[k][0]}">+</button></div></div>`; h += `<div class="segs">${Object.entries(SHIP).map(([k, v]) => `<button data-s="${k}" aria-pressed="${ordShip === k}">${v[0]}<small>฿${fmt(v[1])} ต่อคัน</small></button>`).join('')}</div>${row(`รวม ${fmt(n)} หน่วย รถ ${tr} คัน`, baht(tot))}<button class="btn go w100" data-a="buy" ${n ? '' : 'disabled'}>สั่งซื้อ</button>`; const L = G.orders.slice().reverse(); if (L.length) h += '<h3>รายการส่งของ</h3>' + L.map(o => { const pr = o.st === 'done' ? 1 : o.v ? clamp((o.v.pi + o.v.s) / o.v.path.length, .03, .99) : 0; return `<div class="ord"><div class="row"><div><b>คันที่ ${o.id}</b><br><small class="num">${Object.entries(o.q).map(([k, v]) => MATS[k][0] + ' ' + fmt(v)).join(' ')}</small></div>${o.v ? `<button class="btn" data-a="see" data-o="${o.id}">ดูรถ</button>` : `<span>${o.st === 'done' ? 'ส่งแล้ว' : esc(o.note || 'กำลังเตรียมของ')}</span>`}</div><div class="bar"><i style="width:${pr * 100}%"></i></div></div>`; }).join(''); }
   if (panel === 'money') { const I = S.inc; h = `<h2>งบประมาณต่อวัน</h2>${X}` + row('ภาษีที่อยู่อาศัย', baht(I.home || 0)) + row('ร้านค้าและออฟฟิศ', baht(I.shop || 0)) + row('โรงงาน', baht(I.work || 0)) + row('ตั๋วสวนสัตว์', baht(I.zoo || 0)) + row('ตั๋วสวนสนุก', baht(I.park || 0)) + row('ท่องเที่ยวอื่น ๆ', baht(I.tour || 0)) + row('ค่าดูแลเมือง', baht(-(S.up || 0))) + row(S.net >= 0 ? 'กำไรต่อวัน' : 'ขาดทุนต่อวัน', baht(S.net || 0), 't') + `<div class="rng"><label for="rTax">ภาษี <b id="vTax">${G.tax}%</b></label><input id="rTax" type="range" min="4" max="20" value="${G.tax}"></div><div class="rng"><label for="rZoo">ตั๋วสวนสัตว์ <b id="vZoo">฿${G.zooFee}</b></label><input id="rZoo" type="range" min="20" max="280" step="10" value="${G.zooFee}"></div><div class="rng"><label for="rPark">ตั๋วสวนสนุก <b id="vPark">฿${G.parkFee}</b></label><input id="rPark" type="range" min="20" max="280" step="10" value="${G.parkFee}"></div><h3>คนในเมือง</h3>` + row('ตำแหน่งงาน', fmt(S.jobs)) + row('คนวัยทำงาน', fmt(S.workers)) + row('ผู้เข้าชมสวนสัตว์ต่อวัน', fmt(S.zv || 0)) + row('ผู้เข้าชมสวนสนุกต่อวัน', fmt(S.pv || 0)); const ms = Object.entries(S.miss || {}).filter(e => e[1] > 0).sort((a, b) => b[1] - a[1]); if (ms.length) h += `<h3>บ้านที่บริการไปไม่ถึง</h3>` + ms.map(([k, v]) => row(FXN[k], `${fmt(v)} หลัง`)).join(''); }
-  if (panel === 'menu') h = `<h2>เมนู</h2>${X}<h3 style="margin-top:0">คุณภาพภาพ</h3><div class="segs k3">${[['hi', 'สวย'], ['mid', 'สมดุล'], ['lo', 'ลื่น']].map(([k, n]) => `<button data-q="${k}" aria-pressed="${QUAL === k}">${n}</button>`).join('')}</div><h3>วิธีเล่นบนคอม</h3><p>คลิกซ้ายวางหรือเลือก ลากซ้ายเลื่อนแผนที่ ลากขวาหมุนกล้อง ล้อเมาส์ซูม ปุ่ม R หมุนอาคาร Q และ E หมุนกล้อง WASD เลื่อน Esc ยกเลิก เว้นวรรคหยุดเวลา</p><h3>วิธีเล่นบนไอแพด</h3><p>ลากนิ้วเดียวเลื่อนแผนที่ สองนิ้วซูม หมุน และปรับมุมก้มเงย แตะจุดที่จะสร้างแล้วกดวาง ลากที่ตัวอาคารเพื่อขยับ</p><h3>บันทึกเกม</h3><p>${canSave ? 'บันทึกเองทุก 15 วินาทีไว้ในเครื่องนี้ เปิดจากอีกเครื่องจะเป็นคนละเมือง' : '<span class="warn">เบราว์เซอร์นี้ไม่ยอมให้บันทึก ปิดหน้าแล้วเมืองจะหาย</span>'}</p>${askNew ? '<p class="warn">เมืองนี้จะหายไปถาวร</p><div class="segs"><button data-a="newYes" class="no">ลบแล้วเริ่มใหม่</button><button data-a="newNo">เก็บเมืองนี้ไว้</button></div>' : '<button class="btn no w100" data-a="new">เริ่มเมืองใหม่</button>'}`;
+  if (panel === 'menu') h = `<h2>เมนู</h2>${X}<h3 style="margin-top:0">คุณภาพภาพ</h3><div class="segs k3">${[['hi', 'สวย'], ['mid', 'สมดุล'], ['lo', 'ลื่น']].map(([k, n]) => `<button data-q="${k}" aria-pressed="${QUAL === k}">${n}</button>`).join('')}</div><h3>วิธีเล่นบนคอม</h3><p>คลิกซ้ายวางหรือเลือก ลากซ้ายเลื่อนแผนที่ ลากขวาหมุนกล้อง ล้อเมาส์ซูม ปุ่ม R หมุนอาคาร Q และ E หมุนกล้อง WASD เลื่อน Esc ยกเลิก เว้นวรรคหยุดเวลา</p><h3>วิธีเล่นบนไอแพดและมือถือ</h3><p>ลากนิ้วเดียวเลื่อนแผนที่ สองนิ้วซูม หมุน และปรับมุมก้มเงย แตะจุดที่จะสร้างแล้วกดวาง ลากที่ตัวอาคารเพื่อขยับ</p>${menuExtra()}<h3>บันทึกเกม</h3><p>${canSave ? 'บันทึกเองทุก 15 วินาทีไว้ในเครื่องนี้ เปิดจากอีกเครื่องจะเป็นคนละเมือง' : '<span class="warn">เบราว์เซอร์นี้ไม่ยอมให้บันทึก ปิดหน้าแล้วเมืองจะหาย</span>'}</p>${askNew ? '<p class="warn">เมืองนี้จะหายไปถาวร</p><div class="segs"><button data-a="newYes" class="no">ลบแล้วเริ่มใหม่</button><button data-a="newNo">เก็บเมืองนี้ไว้</button></div>' : '<button class="btn no w100" data-a="new">เริ่มเมืองใหม่</button>'}`;
   if (side._h !== h) { const st = side.scrollTop, a = document.activeElement, fk = a && side.contains(a) ? [a.id, a.dataset.a, a.dataset.m, a.dataset.v, a.dataset.s, a.dataset.q].join() : null; side.innerHTML = h; side._h = h; side.scrollTop = st; if (fk) for (const e of side.querySelectorAll('button,input')) if ([e.id, e.dataset.a, e.dataset.m, e.dataset.v, e.dataset.s, e.dataset.q].join() === fk) { e.focus({ preventScroll: true }); break; } }
 }
 side.onpointerdown = () => { side.dataset.drag = 1; }; for (const e of ['pointerup', 'pointercancel']) addEventListener(e, () => { if (side.dataset.drag) setTimeout(() => { delete side.dataset.drag; }, 60); }, true);
@@ -1105,7 +1158,7 @@ side.onclick = e => {
   if (a === 'close') { panel = null; sel = null; askNew = false; } if (a === 'buy') { const r = placeOrder(ordQ, ordShip); if (r) toast(r, 'bad'); else { toast('รับคำสั่งซื้อแล้ว รถกำลังเตรียมของ', 'ok'); MK.forEach(k => ordQ[k] = 0); hud(); } }
   if (a === 'see') { const od = G.orders.find(x => x.id === +o); if (od?.v) { od.fol = () => od.v && od.v.o; cam.follow = od.fol; cam.td = 75; } } if (a === 'toOrder') { panel = 'order'; sel = null; } if (a === 'kill') { kill(sel); return; }
   if (a === 'move') { const it = sel; const sv = { d: it.d, i: it.i, j: it.j, r: it.r, b: it.b, pop: it.pop }; delItem(it); sel = null; panel = null; setTool({ type: 'build', def: sv.d, r: sv.r, moving: sv }); tool.i = sv.i; tool.j = sv.j; syncGhost(); }
-  if (a === 'new') askNew = true; if (a === 'newNo') askNew = false; if (a === 'newYes') { askNew = false; panel = null; setTool(null); newGame(); save(); hud(); } renderPanel();
+  onAct(a); if (a === 'new') askNew = true; if (a === 'newNo') askNew = false; if (a === 'newYes') { askNew = false; panel = null; setTool(null); newGame(); save(); hud(); } renderPanel();
 };
 function kill(it) { const c = { d: it.d, i: it.i, j: it.j, r: it.r, b: it.b, pop: it.pop }, sm = { ...G.stock }, back = demolish(it), ds = MK.map(k => G.stock[k] - sm[k]); select(null); hud(); toast(`รื้อ${c.d.name}แล้ว คืนเงิน ${baht(back)}`, '', ['เลิกทำ', () => { if (canPlace(c.d, c.i, c.j, c.r)) return toast('มีของวางทับแล้ว คืนไม่ได้', 'bad'); G.money -= back; MK.forEach((k, n) => G.stock[k] = Math.max(0, G.stock[k] - ds[n])); addItem(c.d, c.i, c.j, c.r, c.b, { pop: c.pop }); }]); }
 $('bOrder').onclick = () => openPanel('order'); $('bMoney').onclick = () => openPanel('money'); $('bMenu').onclick = () => { askNew = false; openPanel('menu'); };
@@ -1170,20 +1223,38 @@ function draw() {
   const sg = [camera.position.x.toFixed(1), camera.position.y.toFixed(1), camera.position.z.toFixed(1), cam.yaw.toFixed(3), camera.aspect.toFixed(2)].join(); if (worldDirty || sg !== camSig) { cullPass(); camSig = sg; worldDirty = false; } partsPass(anim); turf.update(); drawTraffic(); drawBadges(); if (frame % Q.shadow === 0) renderer.shadowMap.needsUpdate = true; Post.render(); frame++;
 }
 function loop(t) {
-  if (stopLoop) return; requestAnimationFrame(loop); const raw = Math.max(0, (t - last) / 1000); last = t; const dt = clamp(raw, .001, .1); keyCam(dt); updateCam(dt); advance(dt); draw(); if (thumbQ.length) { const d = thumbQ.shift(); shootThumb(d, thumbs[d.id]); thumbs[d.id]._w = 0; }
+  if (stopLoop) return; requestAnimationFrame(loop); const raw = Math.max(0, (t - last) / 1000); last = t; const dt = clamp(raw, .001, .1); keyCam(dt); updateCam(dt); if (!hold) advance(dt); draw(); if (thumbQ.length) { const d = thumbQ.shift(); shootThumb(d, thumbs[d.id]); thumbs[d.id]._w = 0; }
   uiT += dt; saveT += dt; if (uiT > .4) { uiT = 0; hud(); if (panel && panel !== 'money') renderPanel(); else if (panel === 'money' && !(document.activeElement?.type === 'range')) renderPanel(); markCards(); if (tool?.def) { tool.err = canPlace(tool.def, tool.i, tool.j, tool.r); bar(); } } if (saveT > 15) { saveT = 0; save(); }
-  if (raw < .25 && frame > 120) { slow = raw > .036 ? slow + 1 : Math.max(0, slow - 1); if (slow > 150) { slow = 0; if (QUAL === 'hi') setQual('mid'); else if (QUAL === 'mid') { setQual('lo'); toast('ปรับภาพเป็นแบบลื่นให้แล้ว เปลี่ยนได้ในเมนู'); } } }
+  if (raw < .25 && frame > 120) { slow = raw > .036 ? slow + 1 : Math.max(0, slow - 1); if (slow > 150) { slow = 0; if (QUAL === 'hi') setQual('mid'); else if (QUAL === 'mid') { setQual('lo'); toast('ปรับภาพเป็นแบบลื่นให้แล้ว เปลี่ยนได้ในเมนู'); } else if (PHONE && phoneDpr > 1) { phoneDpr = 1; resize(); } } }
 }
 addEventListener('pagehide', save); document.addEventListener('visibilitychange', () => { if (document.hidden) save(); });
 
 /* เริ่ม */
 async function boot() {
   const step = (p, t) => { $('bootB').style.width = p + '%'; if (t) $('bootT').textContent = t; return new Promise(r => setTimeout(r, 16)); };
-  await step(12, 'กำลังวางถนนและบ้าน'); let d = null; try { d = JSON.parse(localStorage.getItem(SAVEKEY)); } catch (e) { canSave = false; } if (d?.ql) QUAL = d.ql; else if (!touchMode && devicePixelRatio >= 1 && (navigator.hardwareConcurrency || 4) >= 8) QUAL = 'hi'; setQual(QUAL); try { if (d && d.v === 1) load(d); else newGame(); } catch (e) { console.error(e); newGame(); }
+  await step(12, 'กำลังวางถนนและบ้าน'); let d = null; try { d = JSON.parse(localStorage.getItem(SAVEKEY)); } catch (e) { canSave = false; } if (d?.ql) QUAL = d.ql; else if (PHONE) QUAL = 'lo'; else if (!touchMode && devicePixelRatio >= 1 && (navigator.hardwareConcurrency || 4) >= 8) QUAL = 'hi'; setQual(QUAL); try { if (d && d.v === 1) load(d); else newGame(); } catch (e) { console.error(e); newGame(); }
   await step(55, 'กำลังจัดแสง'); calcNet(); for (let i = 0; i < 3; i++) simTick(); showTab('home'); for (let i = 0; i < 40; i++) { lists(); spawn(false); spawn(true); } updateCam(0); await step(80, 'กำลังเปิดเมือง'); draw(); hud(); $('boot').style.display = 'none'; last = performance.now(); requestAnimationFrame(loop);
 }
 Object.assign(window, { __game: { batches, wildB, VEHB, PEDB, roadM: () => roadMesh, scene, get S() { return S; }, get G() { return G; }, items: () => items, DEFS, BYID, cam, cars, peds, tryBuild, addItem, canPlace, setRoad, placeOrder, advance, draw, updateCam, setTool, commit, save, pack, load, newGame, showTab, openPanel, stop: () => { stopLoop = true; }, renderer, modelOf, shootThumb, hud, setQual, thumbs, N, road, occ, simTick, screenOf: (x, y, z) => { const v = new THREE.Vector3(x, y, z).project(camera); return [(v.x + 1) / 2 * innerWidth, (1 - v.y) / 2 * innerHeight]; }, get tool() { return tool; }, get sel() { return sel; } } });
 boot();
+
+/* ===== 6. ชื่อเล่นและสถิติ (เฉพาะบนเว็บ) ===== */
+const PKEY = 'thaicity.player'; let me = null; try { me = JSON.parse(localStorage.getItem(PKEY)); } catch (e) { }
+if (!me || typeof me.id !== 'string') me = { id: [...crypto.getRandomValues(new Uint8Array(12))].map(b => b.toString(16).padStart(2, '0')).join(''), name: '', sec: 0 };
+const keepMe = () => { try { localStorage.setItem(PKEY, JSON.stringify(me)); } catch (e) { } };
+let playing = false, sentAt = -1e9, tickAt = performance.now();
+function report(force) { // ส่งตอนเข้าเล่น ทุก 10 นาที และตอนออก
+  if (!playing || !G) return; const t = performance.now(); if (!force && t - sentAt < 60000) return; sentAt = t;
+  const body = JSON.stringify({ id: me.id, name: me.name, sec: Math.round(me.sec), pop: Math.round(S.pop || 0), money: Math.round(G.money), items: items.length });
+  fetch('/api/save', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body, keepalive: true }).catch(() => { });
+}
+setInterval(() => { const t = performance.now(), d = (t - tickAt) / 1000; tickAt = t; if (!playing || document.hidden) return; me.sec += Math.min(d, 2); if (Math.round(me.sec) % 5 === 0) keepMe(); if (t - sentAt > 600000) report(true); }, 1000);
+document.addEventListener('visibilitychange', () => { if (document.hidden) { keepMe(); report(false); } }); addEventListener('pagehide', () => { keepMe(); report(false); });
+function askName(change) { hold = true; $('gT').textContent = change ? 'เปลี่ยนชื่อเล่น' : 'ก่อนเข้าเมือง'; $('gB').textContent = change ? 'บันทึกชื่อ' : 'เข้าเล่น'; $('gN').value = me.name; $('gE').textContent = ''; $('gate').classList.add('on'); if (!touchMode) $('gN').focus(); }
+$('gate').onsubmit = e => { e.preventDefault(); const n = $('gN').value.replace(/\s+/g, ' ').trim(); if (!n) { $('gE').textContent = 'ใส่ชื่อเล่นก่อนนะ'; $('gN').focus(); return; } me.name = [...n].slice(0, 20).join(''); keepMe(); $('gN').blur(); $('gate').classList.remove('on'); hold = false; playing = true; tickAt = performance.now(); report(true); renderPanel(); };
+menuExtra = () => `<h3>ชื่อเล่น</h3><div class="row" style="align-items:center"><b>${esc(me.name)}</b><button class="btn" data-a="name">เปลี่ยน</button></div>`;
+onAct = a => { if (a === 'name') { panel = null; askName(true); } };
+if (me.name) { const w = setInterval(() => { if ($('boot').style.display === 'none') { clearInterval(w); playing = true; tickAt = performance.now(); report(true); } }, 200); } else askName(false);
 
 </script>
 </body>

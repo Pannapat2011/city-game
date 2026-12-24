@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<title>สถิติผู้เล่น เมืองของฉัน</title>
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e9eeeb,#101715);--pan:light-dark(#fff,#18211f);--ink:light-dark(#16231f,#eef3f0);--dim:light-dark(#53625c,#a5b4ad);--line:light-dark(#d5dcd8,#34423d);--acc:#d9480f;--bad:light-dark(#b42318,#ff8a75)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Anuphan,"Noto Sans Thai",Thonburi,"Leelawadee UI",system-ui,sans-serif;padding:24px max(16px,env(safe-area-inset-left)) 40px}
+main{max-width:920px;margin:0 auto}h1{font-size:28px;line-height:1.2;margin:0 0 16px}
+[hidden]{display:none!important}
+form{display:grid;gap:12px;max-width:380px}label{font-weight:600}p{margin:0;color:var(--dim)}
+input{font:inherit;width:100%;height:50px;padding:0 14px;border-radius:10px;border:2px solid var(--line);background:var(--pan);color:var(--ink)}
+button{font:inherit;font-weight:600;min-height:48px;padding:0 20px;border:0;border-radius:10px;background:var(--acc);color:#fff;cursor:pointer}button:disabled{opacity:.5}
+button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.err{color:var(--bad);font-weight:600}.err:empty{display:none}
+.hd{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}
+table{width:100%;border-collapse:collapse;background:var(--pan);border-radius:14px;overflow:hidden;font-variant-numeric:tabular-nums}
+th,td{padding:12px 14px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}th{color:var(--dim);font-weight:500;font-size:14px}
+th:first-child,td:first-child{text-align:left;white-space:normal;overflow-wrap:anywhere;font-weight:600}tr:last-child td{border:0}
+@media(max-width:680px){thead{display:none}table,tbody,tr,td{display:block}tr{padding:10px 14px;border-bottom:1px solid var(--line)}tr:last-child{border:0}td{display:flex;justify-content:space-between;padding:3px 0;border:0}td:first-child{font-size:18px}td[data-l]::before{content:attr(data-l);color:var(--dim)}}
+</style>
+</head>
+<body>
+<main>
+<h1>สถิติผู้เล่น</h1>
+<form id="f" hidden>
+  <input type="text" name="username" autocomplete="username" value="เมืองของฉัน" hidden>
+  <label for="p" id="pl">รหัสผ่าน</label>
+  <input id="p" type="password" autocomplete="current-password" aria-describedby="e h">
+  <p id="h"></p>
+  <p id="e" class="err" role="alert"></p>
+  <button id="b">ดูสถิติ</button>
+</form>
+<section id="r" hidden>
+  <div class="hd"><p id="n"></p><button id="u">อัปเดต</button></div>
+  <p id="e2" class="err" role="alert"></p>
+  <table id="t"><thead><tr><th>ชื่อเล่น</th><th>เล่นรวม</th><th>ข้อมูลล่าสุด</th><th>ประชากร</th><th>เงิน</th><th>ชิ้นที่สร้าง</th></tr></thead><tbody id="tb"></tbody></table>
+</section>
+</main>
+<script>
+const $ = id => document.getElementById(id), nf = new Intl.NumberFormat('th-TH');
+const MSG = { pass: 'รหัสไม่ถูก ลองใหม่', slow: 'ลองหลายครั้งเกินไป รอสัก 10 นาทีแล้วลองใหม่', short: 'รหัสต้องยาวอย่างน้อย 8 ตัว', nosetup: 'ยังไม่ได้ตั้งรหัส เปิดจากลิงก์ตั้งรหัสก่อน', key: 'ลิงก์ตั้งรหัสนี้ใช้ไม่ได้', store: 'ที่เก็บสถิติยังเปิดไม่ได้ ลองใหม่อีกที' };
+let key = new URLSearchParams(location.hash.slice(1)).get('setup'), pass = '';
+async function call(d) { try { const r = await fetch('/api/stats', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(d) }); return await r.json(); } catch { return { error: 'net' }; } }
+const msg = k => MSG[k] || 'ต่ออินเทอร์เน็ตไม่ได้ ลองใหม่อีกที';
+function form() { const s = !!key; $('pl').textContent = s ? 'ตั้งรหัสผ่านใหม่' : 'รหัสผ่าน'; $('b').textContent = s ? 'บันทึกรหัส' : 'ดูสถิติ'; $('h').textContent = s ? 'อย่างน้อย 8 ตัว อย่าใช้รหัสเดียวกับบัญชีอื่น ครั้งต่อไปใช้รหัสนี้เปิดดูสถิติ' : ''; $('p').autocomplete = s ? 'new-password' : 'current-password'; $('f').hidden = false; $('p').focus(); }
+const dur = s => { const m = Math.floor(s / 60), h = Math.floor(m / 60); return h ? `${nf.format(h)} ชม. ${m % 60} นาที` : m ? `${m} นาที` : 'ไม่ถึงนาที'; };
+const when = t => new Date(t).toLocaleString('th-TH', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+function show(l) {
+  $('f').hidden = true; $('r').hidden = false; $('t').hidden = !l.length; l.sort((a, b) => b.sec - a.sec); $('n').textContent = l.length ? `ผู้เล่น ${nf.format(l.length)} คน เรียงจากเล่นนานสุด` : 'ยังไม่มีใครเข้าเล่น';
+  $('tb').replaceChildren(...l.map(p => { const tr = document.createElement('tr'); [[p.name], [dur(p.sec), 'เล่นรวม'], [when(p.at), 'ข้อมูลล่าสุด'], [nf.format(p.pop) + ' คน', 'ประชากร'], ['฿' + nf.format(p.money), 'เงิน'], [nf.format(p.items), 'ชิ้นที่สร้าง']].forEach(([v, n]) => { const td = document.createElement('td'); td.textContent = v; if (n) td.dataset.l = n; tr.append(td); }); return tr; }));
+}
+$('f').onsubmit = async e => { e.preventDefault(); const v = $('p').value; if (!v) { $('e').textContent = 'ใส่รหัสก่อน'; return; } if (key && v.length < 8) { $('e').textContent = MSG.short; return; } $('b').disabled = true; $('e').textContent = ''; const r = await call(key ? { action: 'setup', key, pass: v } : { pass: v }); $('b').disabled = false; if (r.players) { pass = v; if (key) { key = null; history.replaceState(null, '', location.pathname); } show(r.players); } else $('e').textContent = msg(r.error); };
+$('u').onclick = async () => { $('u').disabled = true; const r = await call({ pass }); $('u').disabled = false; $('e2').textContent = r.players ? '' : msg(r.error); if (r.players) show(r.players); };
+(async () => { if (key) { const r = await call({ action: 'check', key }); if (!r.ok) { key = null; history.replaceState(null, '', location.pathname); form(); if (r.error !== 'used') $('e').textContent = msg(r.error); return; } } form(); })();
+</script>
+</body>
+</html>
