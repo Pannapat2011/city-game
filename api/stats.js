@@ -29,7 +29,7 @@ export async function POST(req) {
     if (d.action === 'setup' || d.action === 'check') {
       if (!goodKey(d.key)) return json({ error: 'key' }, 403);
       if (ready) return json({ error: 'used' }, 409);
-      if (d.action === 'check') return json({ ok: 1 });
+      if (d.action === 'check') return json({ ok: 1, n: (await players()).length });
       if (typeof d.pass !== 'string' || d.pass.length < 8 || d.pass.length > 100) return json({ error: 'short' }, 400);
       const salt = randomBytes(16).toString('hex');
       await put(ADMIN, JSON.stringify({ key: SETUP_HASH, salt, hash: scryptSync(d.pass, salt, 32).toString('hex') }),
