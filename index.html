@@ -109,7 +109,7 @@ body.tool #tray{display:none}
 #up{position:fixed;inset:0;display:none;place-items:start center;padding:calc(max(5dvh,12px) + var(--st)) 14px 14px;z-index:7;overflow-y:auto;touch-action:pan-y}#up.on{display:grid}
 #up .k{width:min(520px,100%);padding:26px 26px 26px;text-align:center;animation:drop .5s cubic-bezier(.2,1.5,.4,1)}@keyframes drop{from{transform:translateY(-70vh) rotate(-3deg)}}
 #up .big{display:inline-block;min-width:92px;height:92px;padding:0 14px;border-radius:50px;background:var(--yel);color:#3a2600;font:600 52px/92px var(--h);box-shadow:0 0 0 5px #fff,inset 0 -7px 0 var(--yel2)}
-#up h2{margin:14px 0 2px;font-size:30px;line-height:1.2}#up p{margin:0 0 12px;color:#dbe6ff}#up .ulk div{color:var(--ink)}#up .btn{min-width:200px;min-height:54px;font-size:19px;margin-top:14px}
+#up h2{margin:14px 0 2px;font-size:30px;line-height:1.2}#up p{margin:0 0 12px;color:#dbe6ff}#up .ulk div{color:var(--ink)}#up .btn{position:sticky;bottom:4px;min-width:200px;min-height:54px;font-size:19px;margin-top:14px}
 /* มือถือแนวตั้งและจอแคบ */
 @media(max-width:860px) and (min-height:481px),(max-width:560px){
 #hud{grid-template-columns:1fr auto;gap:7px;top:calc(8px + var(--st));left:calc(8px + var(--sl));right:calc(8px + var(--sr))}
@@ -127,7 +127,7 @@ body.tool #tray{display:none}
 /* มือถือแนวนอน */
 @media(max-height:480px) and (min-width:561px){
 #hud{grid-template-columns:auto auto 1fr auto auto;gap:6px;top:calc(6px + var(--st));left:calc(8px + var(--sl));right:calc(8px + var(--sr))}#lvl{grid-column:1;padding:5px 10px 7px 7px;min-width:0;width:150px}#lvN{width:32px;height:32px;font-size:16px;line-height:32px}#cityN{font-size:13.5px}.xp{height:7px;margin-top:3px}
-#cash{grid-column:2;grid-row:1;padding:5px 11px 7px 7px}#cash .c{display:none}#mMoney{font-size:16px;padding-left:4px}#mNet{padding-left:4px;font-size:12px}#vit{grid-column:3;grid-row:1;justify-self:center;padding:3px}#vit .c{padding:4px 5px}#vit svg.i{width:17px;height:17px}#vit b{font-size:14px}#vit small,#cCn{display:none!important}
+#cash{grid-column:2;grid-row:1;padding:5px 11px 7px 7px}#cash .c{display:none}#mMoney{font-size:16px;padding-left:4px}#mNet{padding-left:4px;font-size:12px}#vit{grid-column:3;grid-row:1;justify-self:center;padding:3px}#vit .c{padding:4px 5px}#vit svg.i{width:17px;height:17px}#vit b{font-size:14px}#vit small,#cCn,#cPw:not(.bad),#cWt:not(.bad){display:none!important}#up .k{padding:12px 16px}#up .big{height:52px;min-width:52px;line-height:52px;font-size:28px}#up h2{margin:6px 0 0;font-size:21px}#up p{margin:0 0 6px;font-size:14px}#up .ulk{grid-template-columns:repeat(auto-fill,minmax(76px,1fr))}#up .btn{min-height:46px;margin-top:6px}
 #clock{grid-column:4;grid-row:1;padding:4px 6px 7px 9px}#clock button{display:none}#spd{display:grid!important;height:34px;background:#fff;color:var(--sign)!important}#tH{font-size:15px}#acts{grid-column:5;grid-row:1;flex-direction:row;gap:5px}#acts button{width:44px;height:44px}
 #quests{top:calc(62px + var(--st));left:calc(8px + var(--sl));width:210px}.q{padding:6px 10px 7px 7px;grid-template-columns:30px 1fr}.q .o{width:30px;height:30px}.q b{font-size:13.5px}.q:nth-child(n+2):not(.ok){display:none}.q.ok~.q.ok{display:none}
 #cams{display:none}#toasts{top:calc(60px + var(--st))}#dock{bottom:calc(5px + var(--sb))}#tabs{padding:4px 7px 7px}#tabs button{width:62px;font-size:11.5px;gap:1px}#tabs .o{width:32px;height:32px;border-radius:9px}#tabs svg.i{width:20px;height:20px}
@@ -819,7 +819,7 @@ function setHour(h) {
   skyU.uSun.value.set(Math.cos(az), Math.max(day ? .075 : .4, Math.sin(clamp(q, .02, .98) * PI) * 1.25), Math.sin(az)).normalize();
   envScene.userData.g.material.color.set('#74766c').multiplyScalar(lerp(.06, 1, clamp(sun.intensity / 4.6, 0, 1)) * (1 - U.uNight.value * .9));
   if (typeof SEA !== 'undefined') { U.uGA.value.copy(skyU.uTop.value).lerp(skyU.uHor.value, .4).lerp(_c.set('#fff'), .45).multiplyScalar(.52 * am * (1 - nt * .55)); SEA.uSunC.value.copy(sun.color).multiplyScalar(sun.intensity * .23); SEA.uAmbC.value.copy(skyU.uTop.value).lerp(_c.set('#fff'), .35).multiplyScalar(.42 * (1 - nt * .55)); }
-  const k = Math.floor(h * 3); if (k !== envKey) { envKey = k; refreshEnv(); }
+  const k = Math.floor(h * 1.5); if (k !== envKey) { envKey = k; refreshEnv(); }
 }
 
 /* พื้นดินกับแม่น้ำ */
@@ -1435,12 +1435,12 @@ function draw() {
 function loop(t) {
   if (stopLoop) return; requestAnimationFrame(loop); const raw = Math.max(0, (t - last) / 1000); last = t; const dt = clamp(raw, .001, .1); keyCam(dt); updateCam(dt); if (!hold) { if (titleOn) titleTick(dt); else { advance(dt); coinTick(dt); nightShow(); } } FX.tick(dt); drawCoins(dt); rollCash(dt); Snd.tick(dt); if (upQ && !titleOn) showUp(); draw(); if (thumbQ.length) { const d = thumbQ.shift(); shootThumb(d, thumbs[d.id]); thumbs[d.id]._w = 0; }
   uiT += dt; saveT += dt; if (uiT > .4) { uiT = 0; hud(); if (!titleOn) drawQuests(); if (panel && panel !== 'money') renderPanel(); else if (panel === 'money' && !(document.activeElement?.type === 'range')) renderPanel(); markCards(); if (tool?.def) { tool.err = canPlace(tool.def, tool.i, tool.j, tool.r); bar(); } } if (saveT > 15) { saveT = 0; save(); }
-  if (raw < .25 && frame > 120) { slow = raw > .036 ? slow + 1 : Math.max(0, slow - 1); if (slow > 150) { slow = 0; if (QUAL === 'hi') setQual('mid'); else if (QUAL === 'mid') { setQual('lo'); toast('ปรับภาพเป็นแบบลื่นให้แล้ว เปลี่ยนได้ในเมนู'); } else if (loDpr > (PHONE ? .9 : .7)) { loDpr *= .85; resize(); } } }
+  if (raw < .25 && frame > 120) { slow = raw > (QUAL === 'lo' ? .030 : .036) ? slow + 1 : Math.max(0, slow - 1); if (slow > 150) { slow = 0; if (QUAL === 'hi') setQual('mid'); else if (QUAL === 'mid') { setQual('lo'); toast('ปรับภาพเป็นแบบลื่นให้แล้ว เปลี่ยนได้ในเมนู'); } else if (loDpr > (PHONE ? .9 : .7)) { loDpr *= .85; resize(); } } }
 }
 addEventListener('pagehide', save); document.addEventListener('visibilitychange', () => { if (document.hidden) save(); });
 
 /* หน้าเปิดเกม: กล้องลอยชมเมืองตอนแดดเย็น กดแล้วบินลงมา */
-let titleOn = false, home0 = null, tT = 0, hv = null, canStart = () => true, onStart = () => { }; const TH0 = 16.5;
+let titleOn = false, home0 = null, tT = 0, hv = null, canStart = () => true, onStart = () => { }; const TH0 = 9.2;
 const hourView = () => { const h = hourNow(); if (titleOn) return hv = TH0; if (hv === null) return h; let d = h - hv; if (d > 12) d -= 24; if (d < -12) d += 24; if (Math.abs(d) < .06) { hv = null; return h; } hv = (hv + d * .045 + 24) % 24; return hv; };
 function goTitle() { titleOn = true; document.body.classList.add('title'); home0 = [cam.tx, cam.tz, cam.td, cam.ty, cam.tp]; Object.assign(cam, { x: -70, z: -40, tx: -70, tz: -40, dist: 330, td: 330, yaw: .42, ty: .42, pitch: .17, tp: .17 }); if (innerWidth < 700) { cam.dist = cam.td = 400; cam.pitch = cam.tp = .23; } updateCam(0); }
 function titleTick(dt) { tT += dt; anim += dt; traffic(Math.min(dt, .05)); cam.yaw = cam.ty = .42 + Math.sin(tT * .055) * .32; }
