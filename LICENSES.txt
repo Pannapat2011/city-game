@@ -3,3 +3,5 @@ Leaf and bark textures: ez-tree - MIT License, Copyright Daniel Greenheck
 Wall, floor and ground textures: Poly Haven, ambientCG - CC0 1.0
 People: MakeHuman data via ara3d-data - CC0 1.0; vehicles generated with ara3d - MIT License
 Fonts Mitr, Anuphan (c) Cadson Demak - SIL Open Font License 1.1
+
+qrcode-generator 2.0.4 (qr.mjs) - Copyright (c) 2009 Kazuhiko Arase - MIT License
