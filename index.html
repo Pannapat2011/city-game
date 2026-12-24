@@ -1905,7 +1905,7 @@ function report(force) { // ส่งตอนเข้าเล่น ทุก
 }
 setInterval(() => { const t = performance.now(), d = (t - tickAt) / 1000; tickAt = t; if (!playing || document.hidden) return; me.sec += Math.min(d, 2); if (Math.round(me.sec) % 5 === 0) keepMe(); if (t - sentAt > 600000) report(true); }, 1000);
 document.addEventListener('visibilitychange', () => { if (document.hidden) { keepMe(); report(false); } }); addEventListener('pagehide', () => { keepMe(); report(false); });
-{ const p = document.createElement('p'); p.id = 'gP'; p.textContent = 'ใช้ชื่อเล่นพอ ไม่ต้องใส่ชื่อจริง เจ้าของเกมจะเห็นชื่อนี้ เวลาที่เล่น จำนวนคน เงิน และจำนวนชิ้นในเมืองของคุณ'; $('tF').append(p); }
+{ const p = document.createElement('p'); p.id = 'gP'; p.textContent = 'ใช้ชื่อเล่นพอ ไม่ต้องใส่ชื่อจริง เจ้าของเกมจะเห็นชื่อนี้ เวลาที่เล่น จำนวนคน เงิน และจำนวนชิ้นในเมืองของคุณ ส่วนเพื่อนในห้องเดียวกันจะเห็นชื่อเล่น'; $('tF').append(p); }
 $('gN').value = me.name;
 const setName = v => { const n = v.replace(/\s+/g, ' ').trim(); if (!n) return false; me.name = [...n].slice(0, 20).join(''); keepMe(); return true; };
 canStart = () => { if (setName($('gN').value)) { $('gE').textContent = ''; return true; } $('gE').textContent = 'ใส่ชื่อเล่นก่อนนะ'; $('gN').focus(); return false; };
