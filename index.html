@@ -958,7 +958,7 @@ function updateSun() {
   const R = clamp(cam.dist * .92, 42, 520); const s = sun.shadow.camera; const tx = 2 * R / Q.sh; const cx = Math.round(cam.x / tx) * tx, cz = Math.round(cam.z / tx) * tx; const v = skyU.uSun.value; sun.position.set(cx + v.x * 900, v.y * 900, cz + v.z * 900); sun.target.position.set(cx, 0, cz); sun.target.updateMatrixWorld(); if (s.right !== R) { s.left = s.bottom = -R; s.right = s.top = R; s.near = 300; s.far = 1700; s.updateProjectionMatrix(); }
   sun.shadow.normalBias = clamp(R / 420, .12, .9);
 }
-const PHONE = matchMedia('(pointer:coarse)').matches && Math.min(screen.width, screen.height) < 520; let loDpr = PHONE ? 1.5 : 1, postK = 1; const loOut = () => Math.min(devicePixelRatio || 1, 2, Math.sqrt(3.2e6 / Math.max(1, innerWidth * innerHeight))), loMin = PHONE ? .9 : .66; // loDpr = ความละเอียดที่วาดจริงในโหมดลื่น แล้วขยายขึ้นไปเท่า loOut
+const PHONE = matchMedia('(pointer:coarse)').matches && Math.min(screen.width, screen.height) < 520; let loDpr = PHONE ? 1.5 : 1, postK = 1; const loOut = () => Math.min(devicePixelRatio || 1, 2, Math.sqrt(3.2e6 / Math.max(1, innerWidth * innerHeight))), loMin = PHONE ? .9 : .6; // loDpr = ความละเอียดที่วาดจริงในโหมดลื่น แล้วขยายขึ้นไปเท่า loOut
 function resize() { const w = innerWidth, h = innerHeight; renderer.toneMappingExposure = 1; renderer.setPixelRatio(Math.min(devicePixelRatio || 1, Q.post ? Q.dpr : loOut())); renderer.setSize(w, h, false); camera.aspect = w / h; camera.fov = w < h ? 46 : 38; camera.updateProjectionMatrix(); worldDirty = true; }
 
 /* ภาพตัวอย่างบนการ์ด ถ่ายจากโมเดลจริง */
@@ -1666,7 +1666,7 @@ const TU = { a: [], skip: 0, bad: 0, good: 0, up: 0, hold: 8, wait: 0, lock: 0, 
 function setRes(k) { if (Q.post) postK = k; else loDpr = k; TU.skip = 8; TU.a = []; }
 function tune(raw) {
   TU.wait -= raw; TU.lock -= raw; if (TU.skip > 0) { TU.skip--; return; } TU.a.push(raw); if (TU.a.length < 36) return; const s = TU.a.sort((x, y) => x - y).slice(3, 31), av = s.reduce((x, y) => x + y, 0) / s.length; TU.a = [];
-  const post = Q.post, mx = post ? 1 : Math.min(loOut(), PHONE ? 2 : 1.5), mn = post ? .8 : Math.min(loMin, mx * .66), cur = post ? postK : Math.min(loDpr, mx);
+  const post = Q.post, mx = post ? 1 : Math.min(loOut(), PHONE ? 2 : 1.5), mn = post ? .8 : Math.min(loMin, mx * .6), cur = post ? postK : Math.min(loDpr, mx);
   if (av > (post ? .034 : .029)) {
     TU.good = 0; if (TU.up) { TU.up = 0; TU.hold = Math.min(120, TU.hold * 2); TU.wait = TU.hold; setRes(Math.max(mn, cur / 1.12)); return; }
     if (TU.lock > 0 || ++TU.bad < 2) return;
